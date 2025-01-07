@@ -1,0 +1,18 @@
+public class Test {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+    }
+    int calculateDay(int year, int month, int day) {
+        int[] daysInMonth = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+        if (year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)) {
+            daysInMonth[1] = 29;
+        }
+        int days = day;
+        for (int i = 0; i < month - 1; i++) {
+            days += daysInMonth[i];
+        }
+        return days;
+    }
+
+
+}
